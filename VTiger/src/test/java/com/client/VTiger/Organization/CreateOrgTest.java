@@ -39,7 +39,9 @@ public class CreateOrgTest extends BaseClass
 		System.out.println("2nd testcase");
 		System.out.println("TE1 update");
 		System.out.println("VG");
-		System.out.println("VinaGupta");
+		System.out.println("VG1");
+		
+		
 	}
 	
 }
