@@ -5,13 +5,18 @@
     <listener class-name="com.Client.VTiger.genericUtility.ListenerUtility"/>
   </listeners>
   <test thread-count="5" name="Test(failed)">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
     <classes>
       <class name="com.client.VTiger.Organization.CreateOrgTest">
         <methods>
           <include name="bmConfigM"/>
-          <include name="bcConfigM"/>
-          <include name="createOrgTest"/>
           <include name="amConfigM"/>
+          <include name="bcConfigM"/>
+          <include name="getOrg"/>
           <include name="bsConfigM"/>
           <include name="acConfigM"/>
           <include name="asConfigM"/>

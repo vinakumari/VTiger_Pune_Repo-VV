@@ -17,13 +17,12 @@ public class ListenerUtility implements ITestListener, ISuiteListener {
 
 	ExtentReports report;
 	ExtentTest test;
-	@Override
 	public void onStart(ISuite suite) {
 		System.out.println("on start");
 		ExtentSparkReporter spark=new ExtentSparkReporter("./ProjectReport/VTigerReport.html");
 		spark.config().setReportName("VTiger_Report");
 		spark.config().setDocumentTitle("VTiger");
-		spark.config().setTheme(Theme.DARK);
+		spark.config().setTheme(Theme.STANDARD);
 		
 		report=new ExtentReports();
 		report.attachReporter(spark);
@@ -33,15 +32,12 @@ public class ListenerUtility implements ITestListener, ISuiteListener {
 	}
 
 	
-
-	@Override
 	public void onTestStart(ITestResult result) {
 		System.out.println("On Test Start");
 		test = report.createTest(result.getMethod().getMethodName());
 		test.log(Status.INFO, "test case execution started;");
 	}
 
-	@Override
 	public void onTestSuccess(ITestResult result) {
 		System.out.println("test passed");
 		test.log(Status.PASS, "test case passed succcessfully;");

@@ -1,12 +1,11 @@
 package com.client.VTiger.Organization;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
-
 import com.Client.VTiger.genericUtility.FileUtility;
+import com.clientName.VTiger.ObjectRepository.DocumentsPage;
 import com.clientName.VTiger.ObjectRepository.Homepage;
 import com.clientName.VTiger.ObjectRepository.LoginPage;
 
@@ -29,12 +28,12 @@ public class HarshalTest
 		lp.getPasswordTF().sendKeys("admin");
 		lp.getLoginBtn().click();
 		
-		
-		
+		DocumentsPage dp = new DocumentsPage(driver);
+		dp.documentBtn.click();	
+		dp.createBtn.click();
+		dp.title.sendKeys("rutuja");
+		dp.save.submit();
 
-		
-		
-		
 		Homepage hm=new Homepage(driver);
 		hm.getOrgBtn().click();
 		hm.getContactsBtn().click();
